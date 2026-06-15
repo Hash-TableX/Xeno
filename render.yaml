@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: crm-backend
+    env: node
+    rootDir: crm-backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: MONGO_URI
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CHANNEL_SIMULATOR_URL
+        value: https://channel-simulator.onrender.com
+
+  - type: web
+    name: channel-simulator
+    env: node
+    rootDir: channel-simulator
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 5001
+      - key: CRM_RECEIPT_URL
+        value: https://crm-backend.onrender.com/api/receipt
