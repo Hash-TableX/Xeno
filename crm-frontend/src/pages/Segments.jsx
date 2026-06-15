@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import axios from 'axios';
+import api from '../api';
 import { Sparkles, ArrowRight, Loader2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
@@ -14,7 +14,7 @@ const Segments = () => {
     if (!query) return;
     setLoading(true);
     try {
-      const { data } = await axios.post('http://localhost:5000/api/segment', { query });
+      const { data } = await api.post('/segment', { query });
       setResult(data);
     } catch (err) {
       console.error(err);

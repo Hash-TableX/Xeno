@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../api';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
 import { RefreshCw, Send, CheckCircle, Eye, MousePointerClick, XCircle, Clock } from 'lucide-react';
 
@@ -28,7 +28,7 @@ const Analytics = () => {
 
   const fetchData = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/receipt/analytics');
+      const res = await api.get('/receipt/analytics');
       setData(res.data);
     } catch (err) {
       console.error(err);

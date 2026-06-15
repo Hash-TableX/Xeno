@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../api';
 import { Users, IndianRupee, TrendingUp, Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
@@ -13,8 +13,8 @@ const Dashboard = () => {
     const fetchData = async () => {
       try {
         const [custRes, campRes] = await Promise.all([
-          axios.get('http://localhost:5000/api/customers'),
-          axios.get('http://localhost:5000/api/campaigns')
+          api.get('/customers'),
+          api.get('/campaigns')
         ]);
         const revenue = custRes.data.reduce((acc, curr) => acc + curr.totalSpent, 0);
         setStats({ customers: custRes.data.length, revenue, campaigns: campRes.data.length });

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../api';
 import { ShoppingCart, Plus, X } from 'lucide-react';
 
 const Orders = () => {
@@ -11,7 +11,7 @@ const Orders = () => {
 
   const fetchOrders = async () => {
     try {
-      const { data } = await axios.get('http://localhost:5000/api/orders');
+      const { data } = await api.get('/orders');
       setOrders(data);
     } catch (err) {
       console.error(err);
@@ -22,7 +22,7 @@ const Orders = () => {
 
   const fetchCustomers = async () => {
     try {
-      const { data } = await axios.get('http://localhost:5000/api/customers');
+      const { data } = await api.get('/customers');
       setCustomers(data);
       if (data.length > 0) {
         setFormData(prev => ({ ...prev, customerId: data[0]._id }));
@@ -40,7 +40,7 @@ const Orders = () => {
   const handleAddOrder = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('http://localhost:5000/api/orders', {
+      await api.post('/orders', {
         ...formData,
         amount: Number(formData.amount),
         purchaseDate: formData.purchaseDate || new Date()

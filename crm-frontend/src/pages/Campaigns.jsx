@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../api';
 import { Bot, Send, Loader2, Sparkles } from 'lucide-react';
 
 const Campaigns = () => {
@@ -19,7 +19,7 @@ const Campaigns = () => {
   useEffect(() => {
     const fetchCampaigns = async () => {
       try {
-        const { data } = await axios.get('http://localhost:5000/api/campaigns');
+        const { data } = await api.get('/campaigns');
         setCampaignsList(data);
       } catch (err) {
         console.error(err);
@@ -32,7 +32,7 @@ const Campaigns = () => {
     if (!goal) return;
     setGenerating(true);
     try {
-      const { data } = await axios.post('http://localhost:5000/api/generate', { goal });
+      const { data } = await api.post('/generate', { goal });
       setGeneratedMessages(data);
     } catch (err) {
       console.error(err);
@@ -46,7 +46,7 @@ const Campaigns = () => {
     if (!campaignName || !prefilledSegment || !generatedMessages) return;
     setSending(true);
     try {
-      await axios.post('http://localhost:5000/api/campaigns', {
+      await api.post('/campaigns', {
         name: campaignName,
         criteria: prefilledSegment.criteria,
         filter: prefilledSegment.filter,

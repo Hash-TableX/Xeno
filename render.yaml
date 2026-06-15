@@ -26,3 +26,14 @@ services:
         value: 5001
       - key: CRM_RECEIPT_URL
         value: https://crm-backend.onrender.com/api/receipt
+
+  - type: web
+    name: crm-frontend
+    env: static
+    rootDir: crm-frontend
+    buildCommand: npm install && npm run build
+    publishDir: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://crm-backend.onrender.com/api
+
